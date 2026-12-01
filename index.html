@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.className+=" js"</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Good Stuff – Vape Showcase Room</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Karla:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div class="c"><img src="logo.png" alt=""><i></i></div></div>
+<div id="bar"></div>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <div><img src="logo.png" alt="The Good Stuff logo">
+  <h2 id="gt" class="blk">Are you 18 or older?</h2>
+  <p>This site shows vape products for adult customers only.</p>
+  <div class="row"><button class="btn fb" id="yes">I’m 18 or older</button><a class="btn ig" href="https://www.google.com">I’m under 18</a></div></div>
+</div>
+
+<div class="wrap">
+  <header>
+    <img src="logo.png" alt="The Good Stuff">
+    <nav><a href="#videos">Videos</a><a href="#shop">Products</a><a href="#visit">Visit us</a></nav>
+  </header>
+
+  <section class="hero" id="videos">
+    <h1 class="banner rv"><img src="banner.png" alt="The Good Stuff: serving authentic goods and quality products since 2021" width="495" height="136"></h1>
+    <p class="rv">Walk into our showcase room without leaving your phone. Watch, pick what you like, then message us to reserve it.</p>
+    <div class="vg rv" id="vg">
+      <!-- ===== VIDEOS (5 tiles). For each one: put the MP4 in the "videos" folder, then change the file name in src and the title. =====
+           Tile 1 is the big one. To remove a tile, delete its whole <button>...</button> line. -->
+      <button class="vt" type="button"><video src="videos/video1.mp4#t=0.1" muted playsinline preload="metadata"></video><div class="p"><i></i></div><span>Inside the room</span></button>
+      <button class="vt" type="button"><video src="videos/video2.mp4#t=0.1" muted playsinline preload="metadata"></video><div class="p"><i></i></div><span>New arrivals</span></button>
+      <button class="vt" type="button"><video src="videos/video3.mp4#t=0.1" muted playsinline preload="metadata"></video><div class="p"><i></i></div><span>Flavor picks</span></button>
+      <button class="vt" type="button"><video src="videos/video4.mp4#t=0.1" muted playsinline preload="metadata"></video><div class="p"><i></i></div><span>Devices</span></button>
+      <button class="vt" type="button"><video src="videos/video5.mp4#t=0.1" muted playsinline preload="metadata"></video><div class="p"><i></i></div><span>Customer favorites</span></button>
+    </div>
+  </section>
+
+  <section id="shop">
+    <div class="bar rv"><h2 class="blk">Products</h2><input id="q" type="search" placeholder="Search products" aria-label="Search products"></div>
+    <div class="chips rv" id="chips" role="group" aria-label="Filter by brand"></div>
+    <div class="grid" id="grid">
+      <!-- ===== PRODUCTS =====
+           To ADD one: copy a whole <article> ... </article> block, paste it below the last one, change the words.
+           Photo: put the picture in the "images" folder and change the file name in src.
+           Brand: write the same brand in data-brand and in <small> (the brand buttons are made from this).
+           No price? delete the <b class="pr"> part.   Out of stock? write class="card out".
+           To REMOVE one: delete its whole <article> ... </article> block. -->
+
+      <article class="card" data-brand="Brand A">
+        <div class="ph"><img src="images/pod-kit.jpg" alt="Sample pod kit" loading="lazy"></div>
+        <div class="cb"><small>Brand A</small><h3>Sample pod kit</h3><p>Replace this with your real product.</p><b class="pr">₱850</b></div>
+      </article>
+
+      <article class="card" data-brand="Brand B">
+        <div class="ph"><img src="images/disposable.jpg" alt="Sample disposable" loading="lazy"></div>
+        <div class="cb"><small>Brand B</small><h3>Sample disposable</h3><p>Short description, one line.</p></div>
+      </article>
+
+      <article class="card out" data-brand="Brand C">
+        <div class="ph"><img src="images/juice.jpg" alt="Sample juice 30ml" loading="lazy"></div>
+        <div class="cb"><small>Brand C</small><h3>Sample juice 30ml</h3><p>This one is marked out of stock.</p><b class="pr">₱450</b></div>
+      </article>
+
+      <div class="empty" id="none" hidden>No products match. Try another brand or search word.</div>
+    </div>
+  </section>
+</div>
+
+<footer id="visit"><div class="wrap rv"><!-- ===== SHOP DETAILS: change the address, hours and Instagram name here ===== -->
+  <strong>Showcase room</strong><br>Your shop address here<br>Open daily 10am to 10pm<br>For adults 18+ only.<br>
+  <a href="https://www.instagram.com/thegoodstuff.ceb/" target="_blank" rel="noopener">Follow @thegoodstuff.ceb on Instagram</a></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  // ===== CHANGE THESE TWO LINES =====
+  var FB_PAGE = "";                  // the part after facebook.com/   (leave "" to hide the Messenger button)
+  var IG_USER = "thegoodstuff.ceb";  // your Instagram name, no @
+</script>
+<script src="app.js"></script>
+</body>
+</html>
