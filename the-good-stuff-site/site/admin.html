@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Owner admin – The Good Stuff</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Karla:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>header nav a:first-child{display:inline!important}</style>
+</head><body>
+<div class="wrap">
+<header><img src="logo.png" alt="The Good Stuff"><nav><a href="index.html">View shop</a><a href="#" id="out" class="hide">Sign out</a></nav></header>
+<div id="msg" class="panel hide"></div>
+<form id="lf" class="panel f hide" style="max-width:420px;margin:30px auto">
+  <h2 class="blk" style="margin:0;font-size:34px">Owner login</h2>
+  <label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
+  <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+  <p id="le" style="color:var(--sun);margin:0"></p>
+  <button class="btn fb" type="submit">Sign in</button>
+</form>
+<section id="app" class="hide">
+  <div class="chips" id="tabs"><button class="chip" data-t="p" aria-pressed="true">Products</button><button class="chip" data-t="v" aria-pressed="false">Videos</button><button class="chip" data-t="s" aria-pressed="false">Shop info</button></div>
+  <div id="tp">
+    <form id="pf" class="panel f">
+      <h2 class="blk" id="pf-t" style="margin:0;font-size:30px">Add a product</h2>
+      <label for="nm">Product name</label><input id="nm" required maxlength="80">
+      <div class="row2"><div><label for="br">Brand</label><input id="br" list="bd" maxlength="40"><datalist id="bd"></datalist></div>
+      <div><label for="pr">Price in ₱ (optional)</label><input id="pr" type="number" min="0" step="any" inputmode="decimal"></div></div>
+      <label for="ds">Short description</label><textarea id="ds" rows="2" maxlength="200"></textarea>
+      <label for="ph">Photo</label>
+      <div style="display:flex;gap:12px;align-items:center"><div class="th" id="pv"></div><input id="ph" type="file" accept="image/*"></div>
+      <label style="display:flex;gap:8px;align-items:center"><input id="st" type="checkbox" checked style="width:auto"> In stock</label>
+      <div class="ac"><button class="btn fb" id="sv" type="submit" style="flex:1">Add product</button><button class="btn ig hide" id="cx" type="button">Cancel</button></div>
+    </form>
+    <div id="pl" class="panel" style="margin-top:14px"></div>
+  </div>
+  <div id="tv" class="hide f"><p class="empty" style="padding:0;text-align:left">Upload an MP4 (50 MB max, so compress it first) or paste a direct video link. Video 1 is the big tile.</p><div id="vl" class="f"></div></div>
+  <div id="ts" class="hide panel f">
+    <label for="sf">Facebook page username (facebook.com/<b>this part</b>)</label><input id="sf">
+    <label for="si">Instagram handle</label><input id="si">
+    <label for="sa">Address</label><textarea id="sa" rows="2"></textarea>
+    <label for="sh">Opening hours</label><textarea id="sh" rows="2"></textarea>
+    <button class="btn fb" id="ss" type="button">Save shop info</button>
+  </div>
+</section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body></html>
